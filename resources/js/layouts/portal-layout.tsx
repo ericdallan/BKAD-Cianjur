@@ -41,7 +41,7 @@ export default function PortalLayout({ title, activeNav, children }: PortalLayou
         <div className="min-h-screen bg-[#f5f7f5] text-[#1a1a1a]">
             <Head title={title} />
 
-            <nav className="sticky top-0 z-[1000] bg-[#1a6b3c] shadow-sm">
+            <nav className="fixed top-0 right-0 left-0 z-[1000] bg-[#1a6b3c] shadow-sm">
                 <div className="flex h-14 items-center justify-between px-4 sm:px-8">
                     <Link href={route('home')} className="flex items-center gap-2.5 text-white">
                         <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#c8930a] text-white shadow-xs">
@@ -141,7 +141,7 @@ export default function PortalLayout({ title, activeNav, children }: PortalLayou
                 )}
             </nav>
 
-            <main>{children}</main>
+            <main className="pt-14">{children}</main>
 
             {toastMessage && (
                 <div className="fixed right-5 bottom-5 z-[9999] flex items-center gap-2.5 rounded-lg bg-[#1a6b3c] px-4 py-3 text-sm font-medium text-white shadow-lg">

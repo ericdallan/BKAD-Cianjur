@@ -123,6 +123,20 @@ Aplikasi web terpadu untuk **Badan Keuangan dan Aset Daerah (BKAD) Kabupaten Cia
 
 ---
 
+## Deploy Preview di Vercel
+
+Proyek ini menyertakan konfigurasi preview terpisah untuk **Vercel** ([vercel.json](vercel.json), [api/index.php](api/index.php), [.vercelignore](.vercelignore)) tanpa memengaruhi konfigurasi lokal Laragon:
+
+- **Live Preview**: `https://bkad-cianjur.vercel.app/`
+- **Runtime**: `vercel-php@0.9.0` + build frontend Vite (`npm run build`).
+- **Database Preview**: Secara default menggunakan SQLite sementara di `/tmp/database.sqlite` yang otomatis di-migrate & di-seed saat *cold start* (data perubahan preview akan reset saat container restart).
+- **Untuk Produksi Persisten**: Tambahkan Environment Variables berikut di **Vercel Project → Settings → Environment Variables**:
+  - `APP_KEY` (nilai `base64:...` dari `php artisan key:generate --show`)
+  - `DB_CONNECTION=mysql`, `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD` (MySQL Cloud seperti TiDB Cloud / Aiven)
+  - Untuk produksi penuh dengan upload file lokal dan `queue:work` permanen, disarankan menggunakan **VPS (Ubuntu + Nginx + PHP 8.3 + MySQL + Supervisor)** atau **Laravel Cloud / Railway**.
+
+---
+
 ## Tips Performa di Windows / Laragon
 
 Agar perpindahan halaman terasa instan (~40–60ms TTFB), aktifkan **PHP OPcache** di `php.ini` Laragon Anda:

@@ -1,21 +1,27 @@
 {
     "version": 2,
     "framework": null,
-    "buildCommand": "npm run build",
+    "buildCommand": "npm run build && rm -f public/index.php",
     "outputDirectory": "public",
     "functions": {
         "api/index.php": {
-            "runtime": "vercel-php@0.7.3"
+            "runtime": "vercel-php@0.7.3",
+            "includeFiles": "public/build/**"
         }
     },
+<<<<<<< HEAD
     "routes": [
         { "handle": "filesystem" },
         { "src": "/(.*)", "dest": "/api/index.php" }
+=======
+    "rewrites": [
+        { "source": "/(.*)", "destination": "/api/index.php" }
+>>>>>>> 7c84db9 (update)
     ],
     "env": {
         "APP_NAME": "SIBKAT Cianjur",
         "APP_ENV": "production",
-        "APP_DEBUG": "false",
+        "APP_DEBUG": "true",
         "APP_TIMEZONE": "Asia/Jakarta",
         "APP_LOCALE": "id",
         "APP_CONFIG_CACHE": "/tmp/config.php",

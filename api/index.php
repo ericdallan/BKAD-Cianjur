@@ -23,10 +23,27 @@ foreach ($tmpDirs as $dir) {
     }
 }
 
-// Trust HTTPS from Vercel edge proxy
+// Trust HTTPS from Vercel edge proxy & auto-detect APP_URL on Vercel previews
 if (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https') {
     $_SERVER['HTTPS'] = 'on';
     $_SERVER['SERVER_PORT'] = '443';
+}
+
+if (! getenv('APP_URL') && ! empty($_SERVER['HTTP_HOST'])) {
+    $scheme = (($_SERVER['HTTPS'] ?? '') === 'on') ? 'https' : 'http';
+    $detectedUrl = "{$scheme}://{$_SERVER['HTTP_HOST']}";
+    putenv("APP_URL={$detectedUrl}");
+    $_ENV['APP_URL'] = $detectedUrl;
+    $_SERVER['APP_URL'] = $detectedUrl;
+}
+
+// Ephemeral preview-only fallback key if APP_KEY is not configured in Vercel Project Settings
+if (! getenv('APP_KEY')) {
+    $seed = (string) (getenv('VERCEL_PROJECT_ID') ?: ($_SERVER['HTTP_HOST'] ?? 'sibkat-cianjur-preview'));
+    $previewKey = 'base64:'.base64_encode(hash('sha256', $seed.'|sibkat-preview', true));
+    putenv("APP_KEY={$previewKey}");
+    $_ENV['APP_KEY'] = $previewKey;
+    $_SERVER['APP_KEY'] = $previewKey;
 }
 
 require __DIR__.'/../vendor/autoload.php';

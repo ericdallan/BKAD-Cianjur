@@ -5,17 +5,11 @@
     "outputDirectory": "public",
     "functions": {
         "api/index.php": {
-            "runtime": "vercel-php@0.7.3"
+            "runtime": "vercel-php@0.9.0"
         }
     },
-<<<<<<< HEAD
-    "routes": [
-        { "handle": "filesystem" },
-        { "src": "/(.*)", "dest": "/api/index.php" }
-=======
     "rewrites": [
         { "source": "/(.*)", "destination": "/api/index.php" }
->>>>>>> 7c84db9 (update)
     ],
     "env": {
         "APP_NAME": "SIBKAT Cianjur",

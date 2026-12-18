@@ -5,8 +5,7 @@
     "outputDirectory": "public",
     "functions": {
         "api/index.php": {
-            "runtime": "vercel-php@0.7.3",
-            "includeFiles": "public/build/**"
+            "runtime": "vercel-php@0.7.3"
         }
     },
 <<<<<<< HEAD

@@ -2,6 +2,10 @@
 
 declare(strict_types=1);
 
+// Prevent PHP 8.5 deprecation notices from corrupting Inertia JSON/HTML responses on Vercel
+error_reporting(E_ALL & ~E_DEPRECATED & ~E_USER_DEPRECATED);
+ini_set('display_errors', '0');
+
 use Illuminate\Contracts\Console\Kernel;
 use Illuminate\Http\Request;
 

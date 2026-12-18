@@ -14,7 +14,7 @@
     "env": {
         "APP_NAME": "SIBKAT Cianjur",
         "APP_ENV": "production",
-        "APP_DEBUG": "true",
+        "APP_DEBUG": "false",
         "APP_TIMEZONE": "Asia/Jakarta",
         "APP_LOCALE": "id",
         "APP_CONFIG_CACHE": "/tmp/config.php",

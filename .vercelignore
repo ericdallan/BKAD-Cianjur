@@ -1,0 +1,6 @@
+/prototype-index.html
+/tests
+/storage/logs/*
+/database/database.sqlite
+/.env
+/.git

@@ -48,7 +48,11 @@ if (! getenv('APP_KEY')) {
 
 require __DIR__.'/../vendor/autoload.php';
 
-// Cold-start ephemeral SQLite migration & seeding using an isolated app instance
+/** @var \Illuminate\Foundation\Application $app */
+$app = require_once __DIR__.'/../bootstrap/app.php';
+$app->useStoragePath('/tmp/storage');
+
+// Auto-initialize ephemeral SQLite preview DB on cold start when using preview sqlite mode
 if (getenv('DB_CONNECTION') === 'sqlite') {
     $sqlitePath = getenv('DB_DATABASE') ?: '/tmp/database.sqlite';
     $lockFile = '/tmp/.sibkat_seeded';
@@ -58,16 +62,10 @@ if (getenv('DB_CONNECTION') === 'sqlite') {
     }
 
     if (! file_exists($lockFile)) {
-        /** @var \Illuminate\Foundation\Application $consoleApp */
-        $consoleApp = require __DIR__.'/../bootstrap/app.php';
-        $consoleApp->useStoragePath('/tmp/storage');
-        $consoleApp->make(Kernel::class)->call('migrate', ['--seed' => true, '--force' => true]);
+        $kernel = $app->make(Kernel::class);
+        $kernel->call('migrate', ['--seed' => true, '--force' => true]);
         touch($lockFile);
     }
 }
-
-/** @var \Illuminate\Foundation\Application $app */
-$app = require __DIR__.'/../bootstrap/app.php';
-$app->useStoragePath('/tmp/storage');
 
 $app->handleRequest(Request::capture());

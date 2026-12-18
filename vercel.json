@@ -5,8 +5,7 @@
     "outputDirectory": "public",
     "functions": {
         "api/index.php": {
-            "runtime": "vercel-php@0.7.3",
-            "includeFiles": "public/build/**"
+            "runtime": "vercel-php@0.7.3"
         }
     },
     "routes": [
@@ -16,7 +15,7 @@
     "env": {
         "APP_NAME": "SIBKAT Cianjur",
         "APP_ENV": "production",
-        "APP_DEBUG": "true",
+        "APP_DEBUG": "false",
         "APP_TIMEZONE": "Asia/Jakarta",
         "APP_LOCALE": "id",
         "APP_CONFIG_CACHE": "/tmp/config.php",

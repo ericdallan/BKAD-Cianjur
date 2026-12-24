@@ -1,3 +1,4 @@
+import AppFooter from '@/components/sibkat/app-footer';
 import { type SharedData } from '@/types';
 import { Head, Link, usePage } from '@inertiajs/react';
 import { BarChart3, CheckCircle2, FileText, Landmark, LayoutDashboard, LogIn, Map as MapIcon, Megaphone, Menu, X } from 'lucide-react';
@@ -38,7 +39,7 @@ export default function PortalLayout({ title, activeNav, children }: PortalLayou
             : 'flex items-center gap-2.5 rounded-lg px-3.5 py-2.5 text-sm font-medium text-white/90 hover:bg-white/15';
 
     return (
-        <div className="min-h-screen bg-[#f5f7f5] text-[#1a1a1a]">
+        <div className="flex min-h-screen flex-col bg-[#f5f7f5] text-[#1a1a1a]">
             <Head title={title} />
 
             <nav className="fixed top-0 right-0 left-0 z-[1000] bg-[#1a6b3c] shadow-sm">
@@ -141,7 +142,9 @@ export default function PortalLayout({ title, activeNav, children }: PortalLayou
                 )}
             </nav>
 
-            <main className="pt-14">{children}</main>
+            <main className="flex-1 pt-14">{children}</main>
+
+            <AppFooter />
 
             {toastMessage && (
                 <div className="fixed right-5 bottom-5 z-[9999] flex items-center gap-2.5 rounded-lg bg-[#1a6b3c] px-4 py-3 text-sm font-medium text-white shadow-lg">

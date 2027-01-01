@@ -157,3 +157,36 @@
         @apply bg-background text-foreground;
     }
 }
+
+.sibkat-kec-label {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    pointer-events: none !important;
+}
+
+.sibkat-kec-label-text {
+    display: inline-block;
+    transform: translate(-50%, -50%);
+    white-space: nowrap;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    color: #0f172a;
+    text-shadow:
+        -1px -1px 0 rgba(255, 255, 255, 0.92),
+        1px -1px 0 rgba(255, 255, 255, 0.92),
+        -1px 1px 0 rgba(255, 255, 255, 0.92),
+        1px 1px 0 rgba(255, 255, 255, 0.92),
+        0 1px 3px rgba(255, 255, 255, 0.9);
+    pointer-events: none;
+}
+
+.sibkat-kec-label-text.is-selected {
+    color: #ffffff;
+    background: #1a6b3c;
+    padding: 1px 6px;
+    border-radius: 9999px;
+    text-shadow: none;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+}

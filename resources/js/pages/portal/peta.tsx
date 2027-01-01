@@ -189,6 +189,9 @@ export default function Peta({ kecamatans }: PetaProps) {
         if (!mapContainerRef.current || mapRef.current) return;
 
         let disposed = false;
+        const markersMap = markersRef.current;
+        const polygonEntriesMap = polygonEntriesRef.current;
+        const labelMarkersMap = labelMarkersRef.current;
         const map = L.map(mapContainerRef.current).setView([-7.05, 107.15], 10);
         L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
             attribution: '&copy; OpenStreetMap contributors',
@@ -343,9 +346,9 @@ export default function Peta({ kecamatans }: PetaProps) {
             mapRef.current = null;
             assetMarkersRef.current = null;
             labelsGroupRef.current = null;
-            markersRef.current.clear();
-            polygonEntriesRef.current.clear();
-            labelMarkersRef.current.clear();
+            markersMap.clear();
+            polygonEntriesMap.clear();
+            labelMarkersMap.clear();
         };
     }, [kecamatans, getPolygonStyle]);
 
